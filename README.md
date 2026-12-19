@@ -14,7 +14,7 @@ The plugin talks to Linko's remote MCP server at `https://mcp.linko.study/mcp`. 
 
 ```
 /plugin marketplace add Linko-study/linko-ai-plugins
-/plugin install linko@linko-ai-plugins
+/plugin install linko-study@linko-ai-plugins
 ```
 
 Then run `/mcp` to sign in to Linko, and ask Claude to save something or to find what you saved.
