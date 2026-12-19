@@ -1,0 +1,12 @@
+{
+  "name": "linko-ai-plugins",
+  "description": "Linko plugins for AI assistants",
+  "owner": { "name": "Linko", "url": "https://www.linko.study" },
+  "plugins": [
+    {
+      "name": "linko",
+      "source": "./claude",
+      "description": "Save what you learn to Linko and recall your own notes in Claude."
+    }
+  ]
+}

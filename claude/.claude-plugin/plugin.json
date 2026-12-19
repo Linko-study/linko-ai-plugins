@@ -1,0 +1,25 @@
+{
+  "name": "linko",
+  "displayName": "Linko",
+  "version": "1.0.0",
+  "description": "Save what you learn to Linko and bring your own notes and saved resources back into the conversation.",
+  "author": {
+    "name": "Linko",
+    "url": "https://www.linko.study"
+  },
+  "homepage": "https://www.linko.study/mcp",
+  "repository": "https://github.com/Linko-study/linko-ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "knowledge",
+    "reading",
+    "learning",
+    "productivity"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.linko.study/privacy_policy",
+  "termsOfServiceUrl": "https://www.linko.study/term_of_service",
+  "supportUrl": "https://www.linko.study/help_center",
+  "documentationUrl": "https://www.linko.study/mcp"
+}

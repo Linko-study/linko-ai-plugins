@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "linko": {
+      "type": "http",
+      "url": "https://mcp.linko.study/mcp"
+    }
+  }
+}
