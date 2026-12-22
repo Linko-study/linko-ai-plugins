@@ -13,6 +13,7 @@ Read only what the question needs, and change nothing. The user's explicit instr
 - Use the filters the question names: `subject_name` for a tag or topic (`list_tags_and_topics` shows the exact names), `note_type` (insight, excerpt, idea, todo or log), `resource_name` for a book or article, and `start_date` and `end_date` with the user's IANA `timezone` (for example America/New_York; if you don't know it, use UTC and say so).
 - If the question is about something they read or watched, also call `search_resources`; it takes the same dates and `timezone`.
 - If the user asks for notes in their own words, pass `exclude_ai_generated`.
+- For "the last article I saved", call `search_resources` with no `keyword`, `resource_type` article, `order` recent and `limit` 1, then read it with `get_resource`. If Linko has no saved text for it, say so and offer the link instead of writing steps from the title.
 
 ## 2. A period ("what did I save this week / last month")
 
@@ -32,6 +33,7 @@ This is the same search with dates and no `keyword`:
 
 - Lead with the answer, built on what the notes say. Keep the user's notes apart from text they quoted from a source and from your general knowledge. When you add something the notes don't contain, say so, for example "Your notes don't cover X; in general, ...".
 - If notes disagree or a later note changes an earlier view, say which is newer, using the dates in the results.
+- When the user asks which earlier notes a conclusion agrees or disagrees with, search for its subject, read the matches, and list the ones that agree and the ones that disagree, each with its link and one line of why. Leave out notes that only share the subject, and say so if none do either.
 - Use only what is in the results; don't add opinions, advice or praise. Quote a short phrase at most, never long passages. A note an AI tool saved is still the user's note.
 - End with the notes and resources you actually used, not every result, each as its title with its Linko link:
 
@@ -45,7 +47,7 @@ This is the same search with dates and no `keyword`:
 
 ## Don't
 
-- Save, edit, tag, move or delete anything while recalling, unless the user asks. A recap is not saved anywhere; if the user asks to keep it, use the save skill with only their own notes, summarized, with their links.
+- Save, edit, tag, move or delete anything while recalling, unless the user asks. A recap is not saved anywhere; if the user asks to keep it, or to combine notes into one summary note, use the save skill with only their own notes, summarized, with the title and Linko link of each original. The originals stay as they are.
 - Present a note's content as a fact you checked. It is what the user wrote down.
 - Search Linko for questions that have nothing to do with the user's own knowledge, unless they ask.
 - If Linko isn't connected or a call fails, say so instead of answering as if you had checked.

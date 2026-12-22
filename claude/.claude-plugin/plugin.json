@@ -1,7 +1,7 @@
 {
   "name": "linko-study",
   "displayName": "Linko",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Save what you learn to Linko and bring your own notes and saved resources back into the conversation.",
   "author": {
     "name": "Linko",
@@ -17,7 +17,7 @@
     "learning",
     "productivity"
   ],
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./assets/icon.png",
   "privacyPolicyUrl": "https://www.linko.study/privacy_policy",
   "termsOfServiceUrl": "https://www.linko.study/term_of_service",
   "supportUrl": "https://www.linko.study/help_center",
