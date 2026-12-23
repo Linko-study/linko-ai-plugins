@@ -38,7 +38,7 @@ This is the same search with dates and no `keyword`:
 - End with the notes and resources you actually used, not every result, each as its title with its Linko link:
 
 > **From your Linko notes:**
-> - [Note title](Linko link)
+> - The note's title, linked to the note in Linko
 
 ## 5. When nothing matches
 

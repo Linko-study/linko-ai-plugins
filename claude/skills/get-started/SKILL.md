@@ -21,13 +21,14 @@ If Linko isn't connected yet, the host asks the user to connect; continue once t
 
 ## 2. Reply
 
-Your whole reply is the text of the case, exactly as it stands between its `~~~` lines: same words, order, bold and bullets, without the `~~~` lines, a code block or a background. Add nothing before or after it: no opening line such as "Linko is connected", no closing line, no mention of importing notes. Don't reword, shorten or add to it.
+Your whole reply is the text of the case, exactly as it stands between its START and END lines: same words, order, bold and bullets, without the START and END lines, a box or a background. Add nothing before or after it: no opening line such as "Linko is connected", no closing line, no mention of importing notes. Don't reword, shorten or add to it.
 
 Reply in the user's language. For Chinese use the Chinese text; for any other language translate the English text. Use the app's words (in Chinese: 主题, 标签, 笔记; never the English words Topic or Tag inside a Chinese reply). Don't say "private note" or mention Windows.
 
 ### None, English
 
-~~~markdown
+START
+
 **Linko is your personal knowledge library.** Save what you read and think, and find it again when you need it, here or in the Linko app.
 
 - **What you can save here:** notes, key points from a chat, books and links
@@ -50,11 +51,13 @@ Reply in the user's language. For Chinese use the Chinese text; for any other la
 
 **To make me think of Linko on my own**
 - “Remember: check my Linko notes when they may help, and offer to save conclusions worth keeping.”
-~~~
+
+END
 
 ### None, Chinese
 
-~~~markdown
+START
+
 **Linko 是你的个人知识库。** 把你读到的、想到的存下来，需要时就能在这里或 Linko 应用里找回来。
 
 - **在这里可以保存：** 笔记、对话要点、书和链接
@@ -77,11 +80,13 @@ Reply in the user's language. For Chinese use the Chinese text; for any other la
 
 **让我以后主动想到 Linko**
 - “记住：回答前先查我的 Linko 笔记；聊出结论时，问我要不要存。”
-~~~
+
+END
 
 ### Some, English
 
-~~~markdown
+START
+
 **Linko is your personal knowledge library.** Save what you read and think, and find it again when you need it, here or in the Linko app.
 
 **Try these in any chat**
@@ -100,11 +105,13 @@ Reply in the user's language. For Chinese use the Chinese text; for any other la
 
 **To make me think of Linko on my own**
 - “Remember: check my Linko notes when they may help, and offer to save conclusions worth keeping.”
-~~~
+
+END
 
 ### Some, Chinese
 
-~~~markdown
+START
+
 **Linko 是你的个人知识库。** 把你读到的、想到的存下来，需要时就能在这里或 Linko 应用里找回来。
 
 **在任何对话里都可以说**
@@ -123,11 +130,13 @@ Reply in the user's language. For Chinese use the Chinese text; for any other la
 
 **让我以后主动想到 Linko**
 - “记住：回答前先查我的 Linko 笔记；聊出结论时，问我要不要存。”
-~~~
+
+END
 
 ### Many, English
 
-~~~markdown
+START
+
 **Linko is your personal knowledge library.** Save what you read and think, and find it again when you need it, here or in the Linko app.
 
 **Try these in any chat**
@@ -146,11 +155,13 @@ Reply in the user's language. For Chinese use the Chinese text; for any other la
 
 **To make me think of Linko on my own**
 - “Remember: check my Linko notes when they may help, and offer to save conclusions worth keeping.”
-~~~
+
+END
 
 ### Many, Chinese
 
-~~~markdown
+START
+
 **Linko 是你的个人知识库。** 把你读到的、想到的存下来，需要时就能在这里或 Linko 应用里找回来。
 
 **在任何对话里都可以说**
@@ -169,7 +180,8 @@ Reply in the user's language. For Chinese use the Chinese text; for any other la
 
 **让我以后主动想到 Linko**
 - “记住：回答前先查我的 Linko 笔记；聊出结论时，问我要不要存。”
-~~~
+
+END
 
 ## 3. When they pick one
 
