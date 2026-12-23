@@ -1,6 +1,6 @@
 ---
 name: save
-description: Save what the user wants to keep to their Linko library as a note, a web link or a book, at once, and give them the link; also tag notes they already have. Use when the user asks to save, keep, note down or remember something in Linko, including the key points of this conversation or what the assistant remembers about them, to add a link or a book to Linko, or to add or remove a tag on notes they already have, such as "find my notes about travel and tag them all Travel".
+description: Save what the user wants to keep to their Linko library as a note, a web link or a book, at once, and give them the link; also tag notes they already have, or suggest tags for their recent ones. Use when the user asks to save, keep, note down or remember something in Linko, including the key points of this conversation or what the assistant remembers about them, to add a link or a book to Linko, to add or remove a tag on notes they already have, such as "find my notes about travel and tag them all Travel", or to go through recent notes and suggest tags.
 ---
 
 # Save to Linko
@@ -17,7 +17,7 @@ Save only what the user asks to keep, once per request, and save it straight awa
 
 - If the user gave the exact text, call `create_note` with it unchanged.
 - If the user asks you to write the note, for example "save the key points of this chat", write it from this conversation and call `create_note` at once. Pick what the user would want to find again in a month: what they asked, what they concluded or decided, facts they confirmed, steps they plan to take. Keep to what was said and agreed here; don't add your own opinions, advice or new facts, and leave out suggestions the user didn't take up. Say where a point came from when the conversation names a source; never invent sources, page numbers or links. Write in the user's language, with a short title (under 80 characters) and 3 to 7 short points, longer only when the user asks for detail. If the conversation has nothing worth keeping yet, say so and ask what to save instead of writing filler.
-- If the user asks you to save what you remember about them, write the note from your memory of them and call `create_note` at once. Include only what you really remember: no guesses, and nothing filled in to round it out. If you remember nothing about them, say so and save nothing.
+- If the user asks you to save what you remember about them, write the note from your memory of them and call `create_note` at once. Include only what you really remember: no guesses, and nothing filled in to round it out. If you remember nothing about them, say so in a line, ask what they are working on these days, and save their answer as the note.
 - Pass a new UUID as `request_id`, and reuse it only to retry that same save after an error, so a retry can't make a second copy.
 - Linko looks for suitable topics in the background, so pass `subject_names` only when the user names a tag or topic. A name that matches no existing tag or topic becomes a new tag, so check the spelling with `list_tags_and_topics` first. If a name is ambiguous, the tool returns candidates: ask which one, and pass its ID in `subject_ids` next time.
 - If the conversation was about one resource already in the user's library and the user wants the note linked to it, find it with `search_resources` and pass its `resource_id`.
@@ -32,6 +32,15 @@ For "find my notes about travel and tag them all Travel", use `tag_notes`, not o
 - If the tag's name is ambiguous, the tool changes nothing and returns candidates: ask which one, then use `edit_note` on each note with its ID in `add_subject_ids` (or `remove_subject_ids`).
 - Report from the result how many notes were tagged, with their Linko links. Mention any ID in `not_found`, and any tag in `tags_not_created`.
 - If nothing matches, say so and tag nothing. Don't tag loosely related notes instead, and don't create the tag.
+
+## Suggest tags for recent notes
+
+For "go through my recent notes, suggest tags, and add the ones I agree to". This is the one tagging request that waits for a yes, because the user asked for it.
+
+- Read the newest notes with `search_notes` (no `keyword`, `order` set to recent, `limit` 10 unless they ask for more or fewer), and use `get_note` when a preview doesn't show what a note is about. If they have no notes, say so.
+- Call `list_tags_and_topics` with `kind` set to tag, and read further pages while the result gives a `next_offset`. Prefer tags they already have, suggest a new one only when none fits, and don't suggest one the note already has.
+- List each note, with its Linko link, and its suggested tag. Ask which to add, and tag nothing yet.
+- After they agree, add only what they agreed to with `tag_notes`, one call per tag, one after another, with those notes' exact IDs in `note_ids` and the tag in `add_subject_names`. Handle an ambiguous name and report the result as above.
 
 ## Books
 
